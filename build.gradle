@@ -39,7 +39,7 @@ def versions = [
         reformS2sClient: '5.3.5',
         serenity       : '5.1.0',
         sonarPitest    : '0.5',
-        pitest         : '1.25.9',
+        pitest         : '1.30.2',
         spring         : '6.2.19',
         springSecurity : '7.1.2',
         rest_assured   : '6.3.0',

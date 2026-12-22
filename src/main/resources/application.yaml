@@ -16,6 +16,9 @@ spring:
     allow-circular-references: true
   jackson:
     default-property-inclusion: NON_NULL
+    # Application Feign JSON uses Boot's Jackson 3 JsonMapper.
+    # Jackson 2 remains on the classpath for SendGrid and the HMCTS IDAM/S2S
+    # Feign clients (feign-jackson). Remove that bridge when those clients ship Jackson 3.
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
     show-sql: true

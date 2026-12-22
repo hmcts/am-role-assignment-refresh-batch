@@ -1,0 +1,9 @@
+{
+  "access_token": "golden-access-token",
+  "expires_in": "28800",
+  "id_token": "golden-id-token",
+  "refresh_token": "golden-refresh-token",
+  "scope": "openid profile roles",
+  "token_type": "Bearer",
+  "extra": true
+}

@@ -1,6 +1,5 @@
 package uk.gov.hmcts.reform.roleassignmentrefresh.domain.service.process;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -10,6 +9,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.test.util.ReflectionTestUtils;
+import tools.jackson.databind.json.JsonMapper;
 import uk.gov.hmcts.reform.roleassignmentrefresh.advice.exception.UnprocessableEntityException;
 import uk.gov.hmcts.reform.roleassignmentrefresh.data.RefreshJobEntity;
 import uk.gov.hmcts.reform.roleassignmentrefresh.data.RefreshJobRepository;
@@ -23,6 +23,7 @@ import uk.gov.hmcts.reform.roleassignmentrefresh.domain.service.common.Persisten
 import uk.gov.hmcts.reform.roleassignmentrefresh.domain.service.common.RASFeignClient;
 import uk.gov.hmcts.reform.roleassignmentrefresh.domain.service.common.SendJobDetailsService;
 import uk.gov.hmcts.reform.roleassignmentrefresh.domain.service.common.UserCountService;
+import uk.gov.hmcts.reform.roleassignmentrefresh.helper.JacksonTestSupport;
 import uk.gov.hmcts.reform.roleassignmentrefresh.helper.TestDataBuilder;
 
 import java.io.IOException;
@@ -307,7 +308,7 @@ class RefreshJobsOrchestratorTest {
 
         String beforeFilePath = "src/test/resources/countResponseBefore.json";
         String beforeResponseString = new String(Files.readAllBytes(Paths.get(beforeFilePath)));
-        ObjectMapper mapper = new ObjectMapper();
+        JsonMapper mapper = JacksonTestSupport.jsonMapper();
         CountResponse beforeCountResponse = mapper.readValue(beforeResponseString, CountResponse.class);
 
         String afterFilePath = "src/test/resources/countResponseAfter.json";
@@ -370,7 +371,7 @@ class RefreshJobsOrchestratorTest {
                 .thenReturn(new ResponseEntity<>(HttpStatus.ACCEPTED));
 
         String beforeResponseString = "{}";
-        ObjectMapper mapper = new ObjectMapper();
+        JsonMapper mapper = JacksonTestSupport.jsonMapper();
         CountResponse beforeCountResponse = mapper.readValue(beforeResponseString, CountResponse.class);
 
         String afterFilePath = "src/test/resources/countResponseAfter.json";

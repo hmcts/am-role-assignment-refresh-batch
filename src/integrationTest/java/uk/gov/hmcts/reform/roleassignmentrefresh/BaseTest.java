@@ -7,15 +7,13 @@ import java.sql.SQLException;
 import java.util.Properties;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.opentable.db.postgres.embedded.EmbeddedPostgres;
-import org.junit.BeforeClass;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.jdbc.datasource.SingleConnectionDataSource;
+import tools.jackson.databind.json.JsonMapper;
 
 import jakarta.annotation.PreDestroy;
 import javax.sql.DataSource;
@@ -23,13 +21,9 @@ import javax.sql.DataSource;
 @Configuration
 public abstract class BaseTest {
 
-    protected static final ObjectMapper mapper = new ObjectMapper();
-
-    @BeforeClass
-    public static void init() {
-        mapper.registerModule(new JavaTimeModule());
-        mapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
-    }
+    protected static final JsonMapper mapper = JsonMapper.builder()
+            .changeDefaultPropertyInclusion(inclusion -> inclusion.withValueInclusion(JsonInclude.Include.NON_NULL))
+            .build();
 
     @TestConfiguration
     static class Configuration {

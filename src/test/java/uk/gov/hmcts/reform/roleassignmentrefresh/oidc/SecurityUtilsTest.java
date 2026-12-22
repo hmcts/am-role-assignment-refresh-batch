@@ -9,8 +9,6 @@ import org.springframework.http.HttpHeaders;
 import uk.gov.hmcts.reform.authorisation.generators.AuthTokenGenerator;
 import uk.gov.hmcts.reform.roleassignmentrefresh.constants.RefreshConstants;
 
-import java.util.Objects;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -71,15 +69,15 @@ class SecurityUtilsTest {
 
         // THEN
         assertNotNull(result);
-        assertTrue(result.containsKey(RefreshConstants.SERVICE_AUTHORIZATION));
+        assertTrue(result.containsHeader(RefreshConstants.SERVICE_AUTHORIZATION));
         assertEquals(
                 TEST_SERVICE_AUTH_TOKEN,
-                Objects.requireNonNull(result.get(RefreshConstants.SERVICE_AUTHORIZATION)).get(0)
+                result.getFirst(RefreshConstants.SERVICE_AUTHORIZATION)
         );
-        assertTrue(result.containsKey(HttpHeaders.AUTHORIZATION));
+        assertTrue(result.containsHeader(HttpHeaders.AUTHORIZATION));
         assertEquals(
                 RefreshConstants.BEARER + TEST_USER_AUTH_TOKEN,
-                Objects.requireNonNull(result.get(HttpHeaders.AUTHORIZATION)).get(0)
+                result.getFirst(HttpHeaders.AUTHORIZATION)
         );
     }
 
